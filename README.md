@@ -1,7 +1,8 @@
 # liltts-english
 
 English for [liltts](https://github.com/skypro1111/liltts) by skypro1111: a text front end (Python and JavaScript),
-an installer that adds it to a copy of liltts, and a browser demo. The voice model is published separately.
+an installer that adds it to a copy of liltts, and a browser demo. The voice model and audio samples are at
+https://huggingface.co/erickdoppler/liltts-english
 
 - 247 voices, one for each LibriTTS-R reader used in training, named `L<reader id>`.
 - **No emotions or style tags**: the English voices read plainly.
@@ -15,18 +16,24 @@ Made and tested with liltts commit `679f22a`.
 ```
 git clone https://github.com/skypro1111/liltts
 python liltts-english/install.py liltts liltts-en
-pip install -e liltts-en
+pip install -e liltts-en huggingface_hub
+hf download erickdoppler/liltts-english liltts-english.pt --local-dir .
 liltts speak --checkpoint liltts-english.pt --text "Hello there." --voice L1088 --output hello.wav
 liltts speak --checkpoint liltts-english.pt --text . --output . --list-voices
 ```
 
-`liltts-english.pt` comes from the model page. `install.py` leaves your liltts folder as it is and writes a new one.
+`install.py` leaves your liltts folder as it is and writes a new one.
 Use a separate Python environment: a copy made this way reads English and no longer Ukrainian.
 On Windows set `PYTHONUTF8=1` first, or printing the sound symbols can fail.
 
 ## Browser
 
-Put into `web/model/` the three files from the model page: `model.onnx`, `voices.json`, `cmudict.dict.gz`.
+Fetch the three model files into `web/model/`:
+
+```
+hf download erickdoppler/liltts-english model.onnx voices.json cmudict.dict.gz --local-dir liltts-english/web/model
+```
+
 Put ONNX Runtime Web 1.20.1 (`ort.wasm.min.js`, `ort-wasm-simd-threaded.mjs`, `ort-wasm-simd-threaded.wasm`) into
 `web/vendor/ort-1.20.1/`; liltts' own `web/fetch_assets.sh` fetches the same three files. Then serve the `web` folder
 over `localhost` or HTTPS, for example `python -m http.server 8000 --directory web`.

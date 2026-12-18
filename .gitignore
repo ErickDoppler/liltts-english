@@ -3,3 +3,4 @@
 *.gz
 vendor/
 __pycache__/
+*.wav

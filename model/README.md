@@ -2,6 +2,8 @@
 language: en
 license: mit
 library_name: liltts
+base_model: skypro1111/liltts
+base_model_relation: finetune
 pipeline_tag: text-to-speech
 tags:
   - liltts
@@ -12,6 +14,33 @@ tags:
 
 An English voice model for [liltts](https://github.com/skypro1111/liltts). 247 voices, about 14 million parameters,
 24 kHz mono, runs on the processor and in the browser. Code and instructions: https://github.com/ErickDoppler/liltts-english
+
+## Listen
+
+Four of the 247 voices say: "Hello there. The meeting starts at 9:30 on March 3rd. Would you like to hear a story
+about the quiet little village?"
+
+| voice | | sample |
+|---|---|---|
+| L1088 | woman | <audio controls src="https://huggingface.co/erickdoppler/liltts-english/resolve/main/samples/L1088.wav"></audio> |
+| L6147 | woman | <audio controls src="https://huggingface.co/erickdoppler/liltts-english/resolve/main/samples/L6147.wav"></audio> |
+| L6209 | man | <audio controls src="https://huggingface.co/erickdoppler/liltts-english/resolve/main/samples/L6209.wav"></audio> |
+| L8088 | man | <audio controls src="https://huggingface.co/erickdoppler/liltts-english/resolve/main/samples/L8088.wav"></audio> |
+
+## Use it
+
+```
+git clone https://github.com/skypro1111/liltts
+git clone https://github.com/ErickDoppler/liltts-english
+python liltts-english/install.py liltts liltts-en
+pip install -e liltts-en huggingface_hub
+hf download erickdoppler/liltts-english liltts-english.pt --local-dir .
+liltts speak --checkpoint liltts-english.pt --text "Hello there." --voice L1088 --output hello.wav
+```
+
+On Windows set `PYTHONUTF8=1` first. For the browser, see the GitHub page.
+
+## Files
 
 | file | for |
 |---|---|
