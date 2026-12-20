@@ -39,15 +39,20 @@ quiet little village?"
 | `liltts-english-v2.pt` | Python, and further training |
 | `NOTICE.txt` | credits and licences |
 
-Browser demo: in the [GitHub project](https://github.com/ErickDoppler/liltts-english) run
-`hf download erickdoppler/liltts-english --include "v2/model.onnx" "v2/voices.json" "v2/cmudict.dict.gz" --local-dir dl`
-and copy the three files from `dl/v2` into `web/model`.
+Python, from scratch (the [GitHub project](https://github.com/ErickDoppler/liltts-english) also has the browser demo):
 
-Python: v2 needs a liltts v2 copy with the English front end. `install.py` of that project is for the first model
-only; use `trainer/english/make_code.py <liltts v2 folder> <new folder>` from
-[Dopplers LLM Play](https://github.com/ErickDoppler/Dopplers-LLM-Play), set `LILTTS_CMUDICT` to a `cmudict.dict` file
-and `LILTTS_AUTO_STRESS=0`, then `python -m liltts speak --checkpoint liltts-english-v2.pt --voice af_heart ...`.
-The voices are called `am_eric`, `am_liam`, `af_bella`, `af_heart`, `af_river`, `af_sarah` there.
+```
+git clone https://github.com/skypro1111/liltts
+git -C liltts checkout cbd180b
+git clone https://github.com/ErickDoppler/liltts-english
+python liltts-english/install.py liltts liltts-en
+pip install -e liltts-en huggingface_hub
+hf download erickdoppler/liltts-english v2/liltts-english-v2.pt --local-dir .
+liltts speak --checkpoint v2/liltts-english-v2.pt --text "Hello there." --voice af_heart --output hello.wav
+```
+
+On Windows set `PYTHONUTF8=1` first. The voices are called `am_eric`, `am_liam`, `af_bella`, `af_heart`, `af_river`,
+`af_sarah` in Python.
 
 Training text: Tatoeba (CC BY 2.0 FR), LibriTTS-R transcripts (CC BY 4.0) and Project Gutenberg books.
 
