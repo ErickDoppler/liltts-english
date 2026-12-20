@@ -11,6 +11,9 @@ https://huggingface.co/erickdoppler/liltts-english
 
 Made and tested with liltts commit `679f22a`.
 
+**v2 model:** six voices (two men, four women) that learned from Kokoro speech are in the `v2/` folder of the model
+page, which says how to use them. The text below is about the first model; `install.py` is for that one.
+
 ## Python
 
 ```
